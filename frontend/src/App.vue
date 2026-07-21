@@ -24,8 +24,11 @@ const session = sessionStore()
 provide('session', session)
 
 const { setTheme } = useTheme()
-if (!localStorage.getItem('theme')) {
-  setTheme('light')
+// Default da marca: escuro. frappe-ui grava 'system' por padrão, então
+// tratamos vazio/'system' como "nunca escolheu" e forçamos dark.
+const _savedTheme = localStorage.getItem('theme')
+if (!_savedTheme || _savedTheme === 'system') {
+  setTheme('dark')
 }
 
 const MobileLayout = defineAsyncComponent(

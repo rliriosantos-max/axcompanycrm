@@ -1,11 +1,11 @@
 app_name = "crm"
-app_title = "Frappe CRM"
-app_publisher = "Frappe Technologies Pvt. Ltd."
-app_description = "Kick-ass Open Source CRM"
+app_title = "BDR AX COMPANY"
+app_publisher = "BDR AX COMPANY"
+app_description = "CRM de prospecção BDR"
 app_email = "shariq@frappe.io"
 app_license = "AGPLv3"
-app_icon_url = "/assets/crm/images/logo.svg"
-app_icon_title = "CRM"
+app_icon_url = "/assets/crm/images/bdr-ax-logo.png"
+app_icon_title = "BDR AX COMPANY"
 app_icon_route = "/crm"
 
 # Apps
@@ -15,8 +15,8 @@ app_icon_route = "/crm"
 add_to_apps_screen = [
 	{
 		"name": "crm",
-		"logo": "/assets/crm/images/logo.svg",
-		"title": "CRM",
+		"logo": "/assets/crm/images/bdr-ax-logo.png",
+		"title": "BDR AX COMPANY",
 		"route": "/crm",
 		"has_permission": "crm.api.check_app_permission",
 	}
@@ -224,6 +224,7 @@ scheduler_events = {
 	"daily": [
 		"crm.api.event.trigger_daily_event_notifications",
 		"crm.fcrm.doctype.crm_view_settings.crm_view_settings.clear_old_versions",
+		"crm.api.bdr.update_priority_today_flags",
 	],
 	"weekly": ["crm.api.event.trigger_weekly_event_notifications"],
 	"daily_long": ["crm.lead_syncing.background_sync.sync_leads_from_sources_daily"],

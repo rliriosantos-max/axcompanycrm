@@ -24,6 +24,7 @@ def after_install(force=False):
 	add_email_template_custom_fields()
 	add_email_account_custom_field()
 	add_web_form_custom_fields()
+	add_contact_bdr_custom_fields()
 	add_default_industries()
 	add_default_lead_sources()
 	add_default_lost_reasons()
@@ -33,8 +34,26 @@ def after_install(force=False):
 	create_default_manager_dashboard(force)
 	create_assignment_rule_custom_fields()
 	add_assignment_rule_property_setters()
+	add_bdr_pinned_views()
+	add_bdr_branding()
 	seed_default_rules_and_mappings()
 	frappe.db.commit()
+
+
+def add_bdr_branding():
+	"""Nome/logo/favicon da BDR AX COMPANY (FCRM Settings ja e lido em runtime pelo frontend).
+
+	Usa set_single_value pra escrever direto no banco, sem carregar o controller
+	do doctype (que pode nao estar disponivel no meio de um install fresh).
+	"""
+	frappe.db.set_single_value(
+		"FCRM Settings",
+		{
+			"brand_name": "BDR AX COMPANY",
+			"brand_logo": "/assets/crm/images/bdr-ax-logo.png",
+			"favicon": "/assets/crm/images/bdr-ax-logo.png",
+		},
+	)
 
 
 def add_default_lead_statuses():
@@ -90,47 +109,71 @@ def add_default_lead_statuses():
 
 def add_default_deal_statuses():
 	statuses = {
-		"Qualification": {
+		"🔎 Pesquisa": {
 			"color": "gray",
 			"type": "Open",
-			"probability": 10,
+			"probability": 5,
 			"position": 1,
 		},
-		"Demo/Making": {
-			"color": "orange",
-			"type": "Ongoing",
-			"probability": 25,
+		"✅ Qualificação": {
+			"color": "cyan",
+			"type": "Open",
+			"probability": 15,
 			"position": 2,
 		},
-		"Proposal/Quotation": {
+		"👤 Encontrar Decisor": {
 			"color": "blue",
-			"type": "Ongoing",
-			"probability": 50,
+			"type": "Open",
+			"probability": 20,
 			"position": 3,
 		},
-		"Negotiation": {
-			"color": "yellow",
-			"type": "Ongoing",
-			"probability": 70,
+		"📨 Primeiro Contato": {
+			"color": "violet",
+			"type": "Open",
+			"probability": 30,
 			"position": 4,
 		},
-		"Ready to Close": {
-			"color": "purple",
+		"⏳ Aguardando Resposta": {
+			"color": "amber",
 			"type": "Ongoing",
-			"probability": 90,
+			"probability": 40,
 			"position": 5,
 		},
-		"Won": {
+		"🔄 Follow-up": {
+			"color": "orange",
+			"type": "Ongoing",
+			"probability": 50,
+			"position": 6,
+		},
+		"💬 Em Conversa": {
+			"color": "purple",
+			"type": "Ongoing",
+			"probability": 65,
+			"position": 7,
+		},
+		"📅 Reunião Marcada": {
+			"color": "violet",
+			"type": "Ongoing",
+			"probability": 80,
+			"position": 8,
+		},
+		"🤝 Passado para Vendas": {
+			"color": "teal",
+			"type": "Ongoing",
+			"probability": 90,
+			"position": 9,
+		},
+		"🎉 Cliente": {
 			"color": "green",
 			"type": "Won",
 			"probability": 100,
-			"position": 6,
+			"position": 10,
 		},
-		"Lost": {
+		"❌ Perdido": {
 			"color": "red",
 			"type": "Lost",
 			"probability": 0,
-			"position": 7,
+			"position": 11,
 		},
 	}
 
@@ -175,7 +218,7 @@ def add_default_fields_layout(force=False):
 		},
 		"CRM Organization-Quick Entry": {
 			"doctype": "CRM Organization",
-			"layout": '[{"name": "organization_section", "columns": [{"name": "column_zOuv", "fields": ["organization_name"]}]}, {"name": "website_revenue_section", "hideBorder": true, "columns": [{"name": "column_I5Dy", "fields": ["website", "company_description"]}, {"name": "column_Rgss", "fields": ["annual_revenue"]}]}, {"name": "territory_section", "hideBorder": true, "columns": [{"name": "column_w6ap", "fields": ["territory"]}]}, {"name": "employee_industry_section", "hideBorder": true, "columns": [{"name": "column_u5tZ", "fields": ["no_of_employees", "linkedin", "twitter"]}, {"name": "column_FFrT", "fields": ["industry", "facebook"]}]}, {"name": "address_section", "hideBorder": true, "columns": [{"name": "column_O2dk", "fields": ["address"]}]}]',
+			"layout": '[{"name": "organization_section", "columns": [{"name": "column_zOuv", "fields": ["organization_name", "status"]}]}, {"name": "website_section", "hideBorder": true, "columns": [{"name": "column_I5Dy", "fields": ["website", "cidade"]}, {"name": "column_Rgss", "fields": ["no_of_employees", "estado"]}]}, {"name": "industry_section", "hideBorder": true, "columns": [{"name": "column_w6ap", "fields": ["industry", "territory"]}]}, {"name": "decisor_section", "hideBorder": true, "columns": [{"name": "column_u5tZ", "fields": ["primary_contact", "next_follow_up_date"]}, {"name": "column_FFrT", "fields": ["responsavel"]}]}]',
 		},
 		"Address-Quick Entry": {
 			"doctype": "Address",
@@ -210,7 +253,7 @@ def add_default_fields_layout(force=False):
 		},
 		"CRM Organization-Side Panel": {
 			"doctype": "CRM Organization",
-			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_IJOV", "fields": ["organization_name", "company_description", "website", "territory", "industry", "no_of_employees", "address", "linkedin", "twitter", "facebook"]}]}]',
+			"layout": '[{"label": "Detalhes", "name": "details_section", "opened": true, "columns": [{"name": "column_IJOV", "fields": ["organization_name", "website", "cidade", "estado", "no_of_employees", "industry", "territory", "address"]}]}, {"label": "Decisor", "name": "decisor_section", "opened": true, "columns": [{"name": "column_dec1", "fields": ["primary_contact", "decisor_cargo", "decisor_email", "decisor_whatsapp", "decisor_linkedin"]}]}, {"label": "Pipeline", "name": "pipeline_section", "opened": true, "columns": [{"name": "column_pipe1", "fields": ["status", "next_follow_up_date", "responsavel", "observacoes"]}]}]',
 		},
 	}
 
@@ -262,6 +305,39 @@ def add_default_fields_layout(force=False):
 		doc.type = "Data Fields"
 		doc.dt = data_fields_layouts[layout]["doctype"]
 		doc.layout = data_fields_layouts[layout]["layout"]
+		doc.insert()
+
+
+def add_bdr_pinned_views():
+	"""Views fixadas na sidebar: 2 filtros automaticos + 8 estagios do funil, todas sobre CRM Organization."""
+	views = [
+		{"label": "⭐ Prioridade Hoje", "filters": {"is_priority_today": 1}},
+		{"label": "📥 Inbox", "filters": {"in_inbox": 1}},
+		{"label": "🔎 Pesquisa", "filters": {"status": "🔎 Pesquisa"}},
+		{"label": "📨 Primeiro Contato", "filters": {"status": "📨 Primeiro Contato"}},
+		{"label": "🔄 Follow-ups", "filters": {"status": "🔄 Follow-up"}},
+		{"label": "💬 Em Conversa", "filters": {"status": "💬 Em Conversa"}},
+		{"label": "📅 Reuniões", "filters": {"status": "📅 Reunião Marcada"}},
+		{"label": "🤝 Passados para Vendas", "filters": {"status": "🤝 Passado para Vendas"}},
+		{"label": "🎉 Clientes", "filters": {"status": "🎉 Cliente"}},
+		{"label": "❌ Perdidos", "filters": {"status": "❌ Perdido"}},
+	]
+
+	for view in views:
+		if frappe.db.exists("CRM View Settings", {"label": view["label"], "dt": "CRM Organization"}):
+			continue
+
+		doc = frappe.new_doc("CRM View Settings")
+		doc.label = view["label"]
+		doc.dt = "CRM Organization"
+		doc.type = "list"
+		doc.route_name = "Organizations"
+		doc.filters = json.dumps(view["filters"])
+		doc.pinned = 1
+		# public=0: so pinned-only (evita duplicar em "Public Views" + "Pinned Views" na sidebar)
+		doc.public = 0
+		# user must be "" (not NULL) so get_views' `user IN ('', session.user)` matches it
+		doc.user = ""
 		doc.insert()
 
 
@@ -363,6 +439,45 @@ def add_web_form_custom_fields():
 		}
 	)
 	frappe.clear_cache(doctype="Web Form")
+
+
+def add_contact_bdr_custom_fields():
+	if frappe.get_meta("Contact").has_field("crm_linkedin"):
+		return
+
+	click.secho("* Installing BDR Custom Fields in Contact")
+	create_custom_fields(
+		{
+			"Contact": [
+				{
+					"fieldname": "crm_linkedin",
+					"fieldtype": "Data",
+					"label": "LinkedIn",
+					"insert_after": "designation",
+				},
+				{
+					"fieldname": "crm_status",
+					"fieldtype": "Link",
+					"label": "Status",
+					"options": "CRM Communication Status",
+					"insert_after": "crm_linkedin",
+				},
+				{
+					"fieldname": "crm_last_contacted_on",
+					"fieldtype": "Date",
+					"label": "Último Contato",
+					"insert_after": "crm_status",
+				},
+				{
+					"fieldname": "crm_next_contact_on",
+					"fieldtype": "Date",
+					"label": "Próximo Contato",
+					"insert_after": "crm_last_contacted_on",
+				},
+			]
+		}
+	)
+	frappe.clear_cache(doctype="Contact")
 
 
 def add_default_industries():
@@ -498,8 +613,8 @@ def add_default_quick_filters():
 	quick_filters = {
 		"CRM Lead": ["lead_name", "email", "organization", "status", "source"],
 		"CRM Deal": ["organization", "status", "probability", "email"],
-		"Contact": ["status", "email_id", "phone"],
-		"CRM Organization": ["organization_name", "no_of_employees", "territory", "industry"],
+		"Contact": ["crm_status", "email_id", "phone"],
+		"CRM Organization": ["organization_name", "status", "cidade", "primary_contact"],
 		"CRM Task": ["title", "priority", "assigned_to", "status", "due_date"],
 		"CRM Call Log": ["telephony_medium", "type", "status", "from", "to"],
 	}

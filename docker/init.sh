@@ -18,11 +18,17 @@ bench set-redis-cache-host redis://redis:6379
 bench set-redis-queue-host redis://redis:6379
 bench set-redis-socketio-host redis://redis:6379
 
-# Remove redis, watch from Procfile
+# Remove redis from Procfile (keep watch, for frontend hot-reload in dev)
 sed -i '/redis/d' ./Procfile
-sed -i '/watch/d' ./Procfile
 
-bench get-app crm --branch main
+# bench get-app only understands git URLs/shorthands, not local filesystem
+# paths, so we can't point it at /workspace directly. Instead: symlink our
+# mounted repo into apps/crm ourselves and register it the same way get-app
+# would (apps.txt + editable pip install), so edits made on the host are
+# picked up immediately without any extra step.
+ln -s /workspace apps/crm
+echo "crm" >> apps.txt
+./env/bin/pip install --quiet -e apps/crm
 
 bench new-site crm.localhost \
     --force \

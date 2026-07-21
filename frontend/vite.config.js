@@ -18,11 +18,10 @@ export default defineConfig(async ({ mode }) => {
         },
         manifest: {
           display: 'standalone',
-          name: 'Frappe CRM',
-          short_name: 'Frappe CRM',
+          name: 'BDR AX COMPANY',
+          short_name: 'AX',
           start_url: '/crm',
-          description:
-            'Modern & 100% Open-source CRM tool to supercharge your sales operations',
+          description: 'CRM de prospecção BDR — BDR AX COMPANY',
           icons: [
             {
               src: '/assets/crm/manifest/manifest-icon-192.maskable.png',
@@ -95,7 +94,7 @@ export default defineConfig(async ({ mode }) => {
       buildConfig: {
         indexHtmlPath: '../crm/www/crm.html',
         emptyOutDir: true,
-        sourcemap: true,
+        sourcemap: false,
       },
     }),
   )

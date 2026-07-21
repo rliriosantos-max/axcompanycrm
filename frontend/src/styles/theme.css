@@ -1,0 +1,62 @@
+/* BDR AX COMPANY — tema preto + roxo, aplicado nos tokens do frappe-ui.
+   Mantido em ambos :root e .dark para que a identidade não dependa do
+   toggle de tema do usuário (Linear/Vercel/Raycast-style: dark-first). */
+
+:root[data-theme='dark'],
+.dark {
+  --surface-white: 10 9 15;
+  --surface-gray-1: 16 15 23;
+  --surface-gray-2: 22 20 31;
+  --surface-gray-3: 30 27 42;
+  --surface-gray-4: 40 36 55;
+  --surface-gray-5: 52 47 70;
+  --surface-gray-6: 66 60 88;
+  --surface-gray-7: 82 75 107;
+
+  --surface-modal: 18 17 26;
+  --surface-menu-bar: 14 13 20;
+  --surface-selected: 55 33 120;
+  --surface-selected-hover: 68 41 145;
+
+  --ink-white: 255 255 255;
+  --ink-gray-1: 148 143 168;
+  --ink-gray-2: 160 155 179;
+  --ink-gray-3: 175 170 192;
+  --ink-gray-4: 190 186 206;
+  --ink-gray-5: 205 201 219;
+  --ink-gray-6: 218 215 230;
+  --ink-gray-7: 230 227 240;
+  --ink-gray-8: 240 238 247;
+  --ink-gray-9: 250 249 253;
+
+  --outline-white: 40 36 55;
+  --outline-gray-1: 30 27 42;
+  --outline-gray-2: 40 36 55;
+  --outline-gray-3: 52 47 70;
+  --outline-gray-4: 66 60 88;
+  --outline-gray-5: 82 75 107;
+  --outline-elevation-1: 30 27 42;
+  --outline-elevation-2: 52 47 70;
+}
+
+/* Accent roxo (AX) nos elementos interativos, no tema escuro */
+:root[data-theme='dark'],
+.dark {
+  --surface-gray-9: 124 58 237;
+  --surface-gray-8: 109 40 217;
+  --surface-gray-7: 91 33 182;
+  --ink-gray-9: 250 249 253;
+}
+
+::selection {
+  background-color: rgb(124 58 237 / 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(82 75 107);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}

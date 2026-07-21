@@ -9,19 +9,34 @@
  "field_order": [
   "organization_name",
   "no_of_employees",
-  "currency",
-  "exchange_rate",
-  "annual_revenue",
+  "status",
   "organization_logo",
   "column_break_pnpp",
   "website",
+  "cidade",
+  "estado",
   "company_description",
-  "linkedin",
   "twitter",
   "facebook",
   "territory",
   "industry",
-  "address"
+  "address",
+  "decisor_section",
+  "primary_contact",
+  "decisor_cargo",
+  "decisor_email",
+  "column_break_decisor",
+  "decisor_whatsapp",
+  "decisor_linkedin",
+  "linkedin",
+  "pipeline_section",
+  "next_follow_up_date",
+  "responsavel",
+  "column_break_pipeline",
+  "in_inbox",
+  "is_priority_today",
+  "observacoes",
+  "status_change_log"
  ],
  "fields": [
   {
@@ -49,20 +64,34 @@
    "options": "1-10\n11-50\n51-200\n201-500\n501-1000\n1000+"
   },
   {
+   "fieldname": "status",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "CRM Deal Status"
+  },
+  {
    "fieldname": "column_break_pnpp",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "annual_revenue",
-   "fieldtype": "Currency",
-   "label": "Annual Revenue",
-   "options": "currency"
+   "fieldname": "cidade",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Cidade"
+  },
+  {
+   "fieldname": "estado",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Estado"
   },
   {
    "fieldname": "industry",
    "fieldtype": "Link",
    "in_standard_filter": 1,
-   "label": "Industry",
+   "label": "Segmento",
    "options": "CRM Industry"
   },
   {
@@ -73,22 +102,10 @@
    "options": "CRM Territory"
   },
   {
-   "fieldname": "currency",
-   "fieldtype": "Link",
-   "label": "Currency",
-   "options": "Currency"
-  },
-  {
    "fieldname": "address",
    "fieldtype": "Link",
    "label": "Address",
    "options": "Address"
-  },
-  {
-   "description": "The rate used to convert the organization\u2019s currency to your crm's base currency (set in CRM Settings). It is set once when the currency is first added and doesn't change automatically.",
-   "fieldname": "exchange_rate",
-   "fieldtype": "Float",
-   "label": "Exchange Rate"
   },
   {
    "fieldname": "company_description",
@@ -101,7 +118,7 @@
    "depends_on": "eval:doc.linkedin",
    "fieldname": "linkedin",
    "fieldtype": "Data",
-   "label": "LinkedIn",
+   "label": "LinkedIn (empresa)",
    "no_copy": 1
   },
   {
@@ -117,13 +134,107 @@
    "fieldtype": "Data",
    "label": "Facebook",
    "no_copy": 1
+  },
+  {
+   "fieldname": "decisor_section",
+   "fieldtype": "Section Break",
+   "label": "Decisor"
+  },
+  {
+   "fieldname": "primary_contact",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "label": "Decisor",
+   "options": "Contact"
+  },
+  {
+   "fieldname": "decisor_cargo",
+   "fieldtype": "Data",
+   "fetch_from": "primary_contact.designation",
+   "label": "Cargo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decisor_email",
+   "fieldtype": "Data",
+   "fetch_from": "primary_contact.email_id",
+   "label": "Email do Decisor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_decisor",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decisor_whatsapp",
+   "fieldtype": "Data",
+   "fetch_from": "primary_contact.mobile_no",
+   "label": "WhatsApp",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decisor_linkedin",
+   "fieldtype": "Data",
+   "fetch_from": "primary_contact.crm_linkedin",
+   "label": "LinkedIn (decisor)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pipeline_section",
+   "fieldtype": "Section Break",
+   "label": "Pipeline"
+  },
+  {
+   "fieldname": "next_follow_up_date",
+   "fieldtype": "Date",
+   "in_standard_filter": 1,
+   "label": "Próximo Follow-up"
+  },
+  {
+   "fieldname": "responsavel",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Responsável",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_pipeline",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "in_inbox",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Em Inbox (não triado)",
+   "hidden": 1
+  },
+  {
+   "fieldname": "is_priority_today",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "Prioridade Hoje",
+   "hidden": 1
+  },
+  {
+   "fieldname": "observacoes",
+   "fieldtype": "Small Text",
+   "label": "Observações"
+  },
+  {
+   "fieldname": "status_change_log",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Status Change Log",
+   "options": "CRM Status Change Log",
+   "read_only": 1
   }
  ],
  "image_field": "organization_logo",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-26 12:51:34.002222",
- "modified_by": "shariq@frappe.io",
+ "modified": "2026-07-20 00:00:00.000000",
+ "modified_by": "Administrator",
  "module": "FCRM",
  "name": "CRM Organization",
  "naming_rule": "By fieldname",
